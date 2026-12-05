@@ -1,10 +1,6 @@
 @use '../variables' as *
 @use '../mixins' as *
 
-$inset-glow-blur: 80px
-$inset-glow-spread: 23px
-$inset-glow-color-default: $color__neutral-white
-
 // Box with rounded corners
 %box
 	&__paddings
@@ -19,9 +15,10 @@ $inset-glow-color-default: $color__neutral-white
 	&__secondary
 		background: $surface-primary
 		box-shadow: $shadow-static-secondary
-	// White inner glow over a tinted fill, in place of a border; recolour it via --inset-glow-color
+	// White inner glow over a tinted fill, in place of a border; tune it per
+	// component via --inset-glow-color, --inset-glow-blur and --inset-glow-spread
 	&__inset-glow
-		box-shadow: inset 0 0 $inset-glow-blur $inset-glow-spread var(--inset-glow-color, #{$inset-glow-color-default})
+		box-shadow: inset 0 0 var(--inset-glow-blur, 80px) var(--inset-glow-spread, 23px) var(--inset-glow-color, $color__neutral-white)
 
 // Full width section
 %section
