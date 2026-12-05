@@ -1,69 +1,81 @@
-// My Role shortcode
+// My Role shortcode: team label above a row of role tiles
 
 @use "../variables" as *
+@use "../mixins" as *
 @use "../noise" as *
+@use "../components/global" as *
+
+$marker-size: 32px
 
 .my-role
-	&__team
-		display: flex
-		justify-content: center
-		align-items: start
-		flex-wrap: wrap
-		gap: 16px
-		padding: 16px 0
-		
-	&__team-member
-		display: grid
-		flex: 0 1 140px
-		gap: 8px
-		place-items: center
-		text-align: center
-		
-	&__icon
-		width: 64px
-		height: 64px
-		display: flex
-		align-items: center
-		justify-content: center
-		color: $surface-primary--dark-4
-		background: noise(light) repeat
-		border-radius: 50%
-		box-shadow: 2px 2px $surface-primary--dark-1
-		overflow: hidden
-
-		svg
-			width: 32px
-			height: 32px
-
-		&--me
-			padding: 0
-			position: relative
-			background: none
-
-			img
-				width: 100%
-				height: 100%
-				object-fit: cover
-				display: block
-				border: 0
-				border-radius: 0
-
-			// Gradient over photo
-			&::before
-				content: ''
-				position: absolute
-				inset: 0
-				background: linear-gradient(310deg, rgba(255, 255, 255, 0) 60%, $accent-primary 100%)
-				z-index: 1
-
-			// Шум поверх фотографии и градиента
-			&::after
-				content: ''
-				position: absolute
-				inset: 0
-				background: noise(dark) repeat
-				mix-blend-mode: plus-lighter
+	margin: 0 0 24px
 
 	&__label
+		margin: 0 0 8px
 		font-size: $font-size-sm
-		line-height: 1.2
+		color: $color-text-desc
+
+	// Narrow screens get a grid; from lg every role shares one row and a
+	// long role name wraps inside its tile instead of pushing tiles down
+	&__team
+		display: grid
+		grid-template-columns: repeat(3, minmax(0, 1fr))
+		gap: 8px
+		margin: 0
+		padding: 0
+		list-style: none
+		@include media(lg)
+			grid-template-columns: none
+			grid-auto-flow: column
+			grid-auto-columns: minmax(0, 1fr)
+
+	&__member
+		display: flex
+		flex-direction: column
+		gap: 8px
+		margin: 0
+		padding: 12px 14px 14px
+		font-size: $font-size-sm
+		line-height: 1.25
+		// Outcome impact tile treatment in lighter fills; the white inner glow
+		// is scaled down because the shared one washes out a small tile
+		background: noise(accent) repeat, $color__gray-75
+		//border-radius: $radius--M
+		--inset-glow-blur: 50px
+		--inset-glow-spread: 23px
+		@extend %box, %box__paddings, %box__radius, %box__inset-glow
+
+		&::before
+			content: none
+
+		&.--me
+			background: noise(accent) repeat, $color__green-bright-75
+
+	&__count
+		height: $marker-size
+		font-size: $font-size-lg
+		font-weight: $font-weight--xl
+		line-height: $marker-size
+		font-variant-numeric: tabular-nums
+
+	&__role
+		text-wrap: balance
+
+	&__avatar
+		flex: none
+		width: $marker-size
+		height: $marker-size
+		background: $surface-secondary
+		border-radius: 50%
+		overflow: hidden
+
+		img
+			display: block
+			width: 100%
+			height: 100%
+			object-fit: cover
+			border: 0
+			border-radius: 0
+			// Case study images get an edge and shadow; the avatar should not
+			outline: none
+			box-shadow: none

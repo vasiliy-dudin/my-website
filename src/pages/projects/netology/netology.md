@@ -27,19 +27,18 @@ headerInfo:
 
 {% projectSection %}
 	## My role
-	{% myRole team=[
-			{role: "Senior product designer", icon: "me"},
-			{role: "Product manager", icon: "product-manager", count: 1},
-			{role: "Product analyst", icon: "product-analyst", count: 1},
-			{role: "Frontend devs", icon: "dev", count: 2},
-			{role: "Backend devs", icon: "dev", count: 2},
-			{role: "QAs", icon: "qa", count: 2}
+	{% myRole label="Scrum Team", team=[
+			{role: "Product Designer", isMe: true},
+			{role: "Product Manager", count: 1},
+			{role: "Product Analyst", count: 1},
+			{role: "Frontend Devs", count: 2},
+			{role: "Backend Devs", count: 2},
+			{role: "QAs", count: 2}
 		] %}
 
 	- Owned design end to end across 2 iterations on a 9-person Scrum team: user research, wireframes, UI, prototypes and handoff.
 	- Ran a survey (1,083 responses) and 7 student interviews to test demand before design started.
 	- Ran 18 usability sessions over two releases, covering both sides: the student who shares and the friend who opens the link.
-	{% endmyRole %}
 {% endprojectSection %}
 
 {% projectSection %}

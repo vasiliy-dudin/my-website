@@ -1,13 +1,14 @@
-import { fileURLToPath } from 'node:url';
-import fs from "node:fs";
-import path from "node:path";
 import { imageShortcode } from "./eleventy.images.js";
 import { md } from "./eleventy.markdown.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
 // Rendered width of a carousel switcher thumbnail
 const CAROUSEL_THUMB_WIDTH = 180;
+
+// myRole team line
+const DEFAULT_TEAM_LABEL = 'Team';
+const AVATAR_SRC = '/pages/index/images/photo.png';
+// Rendered avatar size; the image helper adds the 2x variants
+const AVATAR_WIDTH = 32;
 
 /**
  * Escapes a front-matter string for use in an HTML attribute or text node.
@@ -20,6 +21,29 @@ function escapeHtml(value) {
 		.replace(/>/g, '&gt;')
 		.replace(/"/g, '&quot;')
 		.replace(/'/g, '&#39;');
+}
+
+/**
+ * Number of people a myRole team entry stands for.
+ * Returns 1 for the designer's own entry, otherwise its count (default 1).
+ */
+function memberCount(member) {
+	return member.isMe ? 1 : (member.count || 1);
+}
+
+/**
+ * Renders one myRole team entry as a list item.
+ * Returns the HTML string.
+ */
+function renderTeamMember(member, avatarHTML) {
+	const role = escapeHtml(member.role || '');
+
+	// The space before the role is dropped visually by the tile layout but keeps
+	// "1 Product manager" readable for screen readers and copied text
+	if (member.isMe) {
+		return `<li class="my-role__member --me"><span class="my-role__avatar">${avatarHTML}</span> <span class="my-role__role">${role}</span></li>`;
+	}
+	return `<li class="my-role__member"><span class="my-role__count">${memberCount(member)}</span> <span class="my-role__role">${role}</span></li>`;
 }
 
 export default config => {
@@ -92,55 +116,28 @@ export default config => {
 	});
 
 
-	// My Role block with team members icons and descriptions
-	config.addPairedShortcode("myRole", async function(content, args) {
-		// Parse team members from arguments
-		let teamMembersHTML = '';
-		if (args.team) {
-			const teamMembers = Array.isArray(args.team) ? args.team : [args.team];
-			const teamMembersPromises = teamMembers.map(async member => {
-				const icon = member.icon || 'person';
-				const role = member.role || '';
-				const count = member.count || 1;
-				const displayCount = count > 1 ? ` ×${count}` : '';
-
-				let iconContent = '';
-				if (icon === 'me') {
-				// Use image shortcode for photo (path from src root)
-				iconContent = await imageShortcode.call(this, {
-					src: '/pages/index/images/photo.png',
-					className: '',
-					alt: '',
-					width: 64,
-					priority: 'low'
-				});
-				} else {
-					// Read SVG file content and inline it
-					const svgPath = path.join(__dirname, 'src', 'assets', `my-role-${icon}.svg`);
-					let svgContent = fs.readFileSync(svgPath, 'utf8');
-					// Clean up the SVG content for inline use
-					svgContent = svgContent.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim();
-					iconContent = svgContent;
-				}
-
-				return `<div class="my-role__team-member">
-					<div class="my-role__icon my-role__icon--${icon}">${iconContent}</div>
-					<div class="my-role__label">${role}${displayCount}</div>
-				</div>`;
-			});
-			teamMembersHTML = (await Promise.all(teamMembersPromises)).join('');
-
-			teamMembersHTML = `<div class="my-role__team">${teamMembersHTML}</div>`;
+	// Team line for the "My role" section: label with headcount, then one
+	// entry per role; the designer's entry shows the avatar instead of a count
+	config.addShortcode("myRole", async function(args) {
+		if (!args.team) {
+			throw new Error("Missing `team` on myRole shortcode");
 		}
 
-		// Convert tabs to spaces while preserving relative indentation
-		const cleanedContent = content.replace(/^(\t+)/gm, (match, tabs) => '  '.repeat(tabs.length));
-		const renderedContent = md.render(cleanedContent);
+		const members = Array.isArray(args.team) ? args.team : [args.team];
+		const label = escapeHtml(args.label || DEFAULT_TEAM_LABEL);
+		const headcount = members.reduce((sum, member) => sum + memberCount(member), 0);
+		const avatarHTML = await imageShortcode.call(this, {
+			src: AVATAR_SRC,
+			className: '',
+			alt: '',
+			width: AVATAR_WIDTH,
+			priority: 'low'
+		});
+		const membersHTML = members.map(member => renderTeamMember(member, avatarHTML)).join('');
 
-		return `<div class="my-role">
-			${teamMembersHTML}
-			<div class="my-role__content">${renderedContent}</div>
-		</div>`;
+		// One line on purpose: a blank line inside would end the HTML block
+		// when the surrounding projectSection is rendered as markdown
+		return `<div class="my-role"><p class="my-role__label">${label} of ${headcount}</p><ul class="my-role__team">${membersHTML}</ul></div>`;
 	});
 
 
