@@ -3,16 +3,16 @@ title: Pitera11y Meetup
 description: Web accessibility meetup
 headerSeed: 42
 headerHues: [243, 177, 98]
-category:
-- Organising
-- Graphic Design
-years: 2019-2021
 layout: project
 type: pet
 order: 2
 enabled: true
 permalink: "/projects/pitera11y-meetup/"
 headerInfo:
+  - title: "Discipline"
+    text: "Organising, Graphic Design"
+  - title: "Timeline"
+    text: "2019-2021"
   - title: "My role"
     text: "I was one of the organisers, handled negotiations with venues and speakers, created graphics, stickers, and wrote subtitles."
   - title: "Tools"

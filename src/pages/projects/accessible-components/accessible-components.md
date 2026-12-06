@@ -3,10 +3,6 @@ title: Accessible Components MVP
 description: Components for developers  (open source)
 headerSeed: 23
 headerHues: [273, 68, 100]
-category:
-- UX Design
-- UI Design
-years: 2019
 layout: project
 type: pet
 order: 3
@@ -16,6 +12,10 @@ headerInfo:
   - title: "About project"
     text: |
       A catalogue of tested UI components for developers and designers. The quality of components can be tested not only by people with disabilities but also by specialists who are interested in user-friendly interfaces.
+  - title: "Discipline"
+    text: "UX Design, UI Design"
+  - title: "Timeline"
+    text: "2019"
   - title: "Tools"
     text: "Figma, Axure RP, draw․io"
 ---

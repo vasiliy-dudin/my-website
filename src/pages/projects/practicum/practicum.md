@@ -5,9 +5,6 @@ company: Yandex Practicum
 labels: [EdTech]
 headerSeed: 11
 headerHues: [98]
-category:
-  - Product Design
-years: Feb 2022, 4 weeks
 layout: project
 type: case-study
 order: 3
@@ -17,6 +14,10 @@ headerInfo:
   - title: "About product"
     text: "School Math, a web platform with tutors and interactive drills. Where parents can also assess the impact on school grades.
 	This product was part of Yandex Practicum, a large international learning platform specialised in IT education."
+  - title: "Discipline"
+    text: "Product Design"
+  - title: "Timeline"
+    text: "Feb 2022, 4 weeks"
   - title: "Tools"
     text: "Figma, Miro"
 ---

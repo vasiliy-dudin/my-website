@@ -1,14 +1,10 @@
 ---
-title: "[Draft] Data sample is too large, not enough sales"
-description: Semrush by Adobe (SaaS for Internet Marketers, B2B)
-company: Semrush by Adobe
+title: "Lead lists too large, too few purchases"
+description: Semrush, now part of Adobe (SaaS for internet marketers, B2B)
+company: Semrush (now part of Adobe)
 labels: [SaaS for Internet Marketers, B2B]
 headerSeed: 7
 headerHues: [294, 38]
-category:
-  - UX Design
-  - UX Research
-years: Jan 2020
 layout: project
 type: case-study
 order: 2
@@ -16,11 +12,15 @@ enabled: true
 permalink: "/projects/semrush/"
 headerInfo:
   - title: "About company"
-    text: "An international high-load SaaS for internet marketers. 1.2+ million active users in 2024."
-  - title: "My role"
-    text: "I was part of a department of 17 UX designers and 10 UI designers, worked with 3 development teams."
+    text: "An international high-load SaaS for internet marketers. 1 million active users in 2020."
+  - title: "Discipline"
+    text: "UX Design, UX Research"
+  - title: "Timeline"
+    text: "Jan 2020, 2 prototype iterations"
+  - title: "Department"
+    text: "17 UX and 10 UI designers. I worked with two product teams at a time."
   - title: "Tools"
-    text: "Axure RP, draw․io"
+    text: "Axure RP, draw․io, BigQuery, Inspectlet, Google Analytics"
 ---
 
 {% projectSection %}

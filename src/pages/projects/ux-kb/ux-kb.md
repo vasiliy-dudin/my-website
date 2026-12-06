@@ -3,16 +3,16 @@ title: UX Knowledge Base
 description: Knowledge base about designing digital products and services 
 headerSeed: 15
 headerHues: [286, 288, 25]
-category:
-- Content
-- Development
-years: Since 2018
 layout: project
 type: pet
 order: 4
 enabled: false
 permalink: "/projects/ux-kb/"
 headerInfo:
+  - title: "Discipline"
+    text: "Content, Development"
+  - title: "Timeline"
+    text: "Since 2018"
   - title: "Tools"
     text: "Figma, Axure RP, draw․io"
 ---

@@ -7,10 +7,6 @@ highlights:
   - Admin panel
   - Colours generator
   - Design systems
-category:
-  - Product Design
-  - Design System
-years: 2025
 layout: project
 type: screenshots
 order: 1
@@ -20,6 +16,10 @@ headerInfo:
   - title: "About company"
     text: |
       Russia's largest hypermarket chain, 12M MAU, 5,800 shops.
+  - title: "Discipline"
+    text: "Product Design, Design System"
+  - title: "Timeline"
+    text: "2025"
   - title: "Tools"
     text: "Figma, Miro"
 ---

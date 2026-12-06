@@ -58,12 +58,6 @@ layout: _base.njk
 								<div class="project-header__description">{{ description }}</div>
 							{% endif %}
 							<div class="project-header__info-grid">
-								{% if category %}
-									{{ headerInfoBlock("Discipline", category | join(', ')) }}
-								{% endif %}
-								{% if years %}
-									{{ headerInfoBlock("Timeline", years) }}
-								{% endif %}
 								{% for item in headerInfo | default([]) %}
 									{{ headerInfoBlock(item.title, item.text) }}
 								{% endfor %}

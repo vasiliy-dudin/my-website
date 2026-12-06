@@ -7,10 +7,6 @@ highlights:
   - Lesson annotations and drawing, learning journey
   - Dashboards
   - Design system
-category:
-  - Product Design
-  - Design System
-years: 2021-2022
 layout: project
 type: screenshots
 order: 2
@@ -19,6 +15,10 @@ permalink: "/projects/yandex-practicum-math/"
 headerInfo:
   - title: "About company"
     text: "International IT education platform. Around 60 courses and multiple development teams."
+  - title: "Discipline"
+    text: "Product Design, Design System"
+  - title: "Timeline"
+    text: "2021-2022"
   - title: "My role"
     text: |
       I worked on the School Maths product in a scrum team. Closely collaborated with product manager, product analyst, UX writer, and other designers.

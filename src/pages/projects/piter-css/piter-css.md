@@ -3,9 +3,6 @@ title: PiterCSS
 description: Frontend events website, open source
 headerSeed: 31
 headerHues: [311, 22, 93]
-category:
-- UI Design
-years: 2021
 layout: project
 type: pet
 order: 1
@@ -14,6 +11,10 @@ permalink: "/projects/piter-css/"
 headerInfo:
   - title: "About project"
     text: "The community organises meetings on frontend and development."
+  - title: "Discipline"
+    text: "UI Design"
+  - title: "Timeline"
+    text: "2021"
   - title: "Tools"
     text: "Figma, Axure RP, draw․io"
 ---

@@ -7,10 +7,6 @@ labels: [EdTech, B2C, B2B]
 result: "57 purchases from shared lectures, 5,586 visitors"
 headerSeed: 2
 headerHues: [163, 256]
-category:
-  - Product Design
-  - UX Research
-years: From Sep 2024, 4 weeks of design work, 2 iterations
 layout: project
 type: case-study
 order: 1
@@ -19,6 +15,10 @@ permalink: "/projects/netology/"
 headerInfo:
   - title: "About company"
     text: "The 2nd largest EdTech platform in Russia, 500k MAU."
+  - title: "Discipline"
+    text: "Product Design, UX Research"
+  - title: "Timeline"
+    text: "From Sep 2024, 4 weeks of design work, 2 iterations"
   - title: "Team's focus"
     text: "LMS, student motivation and goals, retention, usability, homework completion, active days, COR, NPS, churn."
   - title: "Tools"
