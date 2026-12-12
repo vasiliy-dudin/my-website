@@ -5,8 +5,7 @@
 		{% for link in contacts %}
 			<li class="contacts-block__item">
 				{% if link.name == "email" %}
-					{% set email = link.url %}
-					{% include "email-copy-button.njk" %}
+					{% include "email-copy-button.njk" with { email: link.url } %}
 				{% else %}
 					<a class="contacts-block__item-link" href="{{ link.url }}" target="_blank" rel="nofollow noopener noreferrer" onclick="plausible('Contact link', { props: { page: window.location.pathname, destination: '{{ link.name | lower }}' } })">
 						{{ link.name }}

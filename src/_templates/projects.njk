@@ -18,10 +18,7 @@ layout: _base.njk
 				{% for project in collection %}
 					<article class="project-card --{{ layout }}">
 						{%if layout == "default" %}
-							{% setAsync "imageHtml" %}
-								{% image src=project.fileSlug + "/cover.jpg", className="project-card__img --" + layout, alt="", width=450, priority="high" %}
-							{% endsetAsync %}
-							{{ imageHtml | safe }}
+							{% image src=project.fileSlug + "/cover.jpg", className="project-card__img --" + layout, alt="", width=450, priority="high" %}
 						{% endif %}
 						<div class="project-card__text">
 							{% if project.data.company %}

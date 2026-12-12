@@ -3,6 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { md } from "./eleventy.markdown.js";
 
+/** Registers the site's filters. @param {import("@11ty/eleventy/UserConfig").default} config */
 export default config => {
 
 	// filehash

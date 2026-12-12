@@ -25,6 +25,7 @@ function getProjectsByType(collection, type) {
 		.sort((a, b) => a.data.order - b.data.order);
 }
 
+/** Eleventy config: collections, plugins and build options. @param {import("@11ty/eleventy/UserConfig").default} config */
 export default function(config) {
 	config.addDataExtension("yaml", contents => load(contents));
 	config.addGlobalData("env", process.env.ELEVENTY_ENV);

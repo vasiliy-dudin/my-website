@@ -46,6 +46,7 @@ function renderTeamMember(member, avatarHTML) {
 	return `<li class="my-role__member"><span class="my-role__count">${memberCount(member)}</span> <span class="my-role__role">${role}</span></li>`;
 }
 
+/** Registers the site's shortcodes. @param {import("@11ty/eleventy/UserConfig").default} config */
 export default config => {
 	// MD in NJK
 	config.addPairedShortcode("md", (content) => {

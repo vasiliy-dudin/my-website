@@ -151,6 +151,7 @@ export const imageShortcode = async function({src, className = "", alt, width, p
 	return caption ? wrapInFigure(imageHTML, caption) : imageHTML;
 };
 
+/** Registers the `image` shortcode. @param {import("@11ty/eleventy/UserConfig").default} config */
 export default config => {
 	config.addAsyncShortcode("image", imageShortcode);
 };
