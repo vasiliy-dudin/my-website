@@ -117,7 +117,8 @@ Then wait. Record the designer's choices in `facts.md` under Page decisions.
 
 1. Write the scan view first: the heading, the opening words of each bullet
    or paragraph, the caption. If it doesn't tell the story alone, change
-   these words first, then the choice and order of points.
+   these words first, then the choice and order of points. For a decision
+   card, write the H3 and the labels first, by the steps under Decision card.
 2. Fill in the rest within the limits. Selection is the job: most of
    `facts.md` stays unused. Give each point its own short paragraph, bullet or
    caption. For text over a limit, follow "When text is over a limit" in the
@@ -154,6 +155,10 @@ output, as a recruiter who is scanning. If the point of a section can't be
 understood from it, rewrite the headings and opening words. Then look at the
 STRUCTURE lines: does each section have something to catch the eye?
 
+For every decision card, read the H3 and the labels alone. Name the question
+each bullet answers. If the labels don't tell the story, rewrite them. If a
+bullet answers no question that the H3 raises, move it or cut it.
+
 **3. Meaning.** Go through the changed text sentence by sentence and answer
 each question. A general reread misses these.
 
@@ -162,12 +167,16 @@ each question. A general reread misses these.
   someone else's idea not presented as the designer's?
 - Does it contradict a reason or a number elsewhere on the page? Do the parts
   add up to the total?
+- Does every thing have the name used elsewhere on the page, captions and
+  labels included? Does no word stand for two different things? List the
+  places to rename in other sections; don't change them unless asked.
 - Would a reader who hasn't seen `facts.md` understand it? Does it say what
   changed ("the count moved into the heading"), not how good it is ("a
   simpler layout")?
 - What does the reader lose without it? If nothing, cut it. That includes a
   problem that didn't happen and a caption that repeats the text.
-- Compared with the saved copy, is a who, a why or a proof gone?
+- Compared with the saved copy, is a who, a why or a proof gone? Does every
+  change still have the difficulty it removes next to it?
 
 Fix what you find and run the script again after the last change. If a
 missing fact is only in `notes.md`, quote it and ask the designer to confirm

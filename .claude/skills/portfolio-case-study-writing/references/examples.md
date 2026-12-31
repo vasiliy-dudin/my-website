@@ -91,6 +91,34 @@ does not. This is the basis for the decision-card limit in
 
 ## Solution — decisions
 
+- **Bullets that answer the H3.** Invented example, same product as in Context.
+  - Weak:
+
+    ```markdown
+    ### Rebuilt rebooking after patients struggled
+
+    - **v1:** I added a "Manage visits" page.
+    - **Fewer steps:** the button moved to the visit card.
+    - **Analytics:** I described the events for the developers.
+    ```
+
+    The H3 raises "struggled with what?", and no bullet answers it. The labels
+    mean nothing without the text. The last bullet is about something else.
+  - Strong:
+
+    ```markdown
+    ### Moved rebooking to the visit card, where patients looked
+
+    - **What I tried first:** a separate "Manage visits" page, so the visit
+      card could stay unchanged.
+    - **What went wrong:** 4 of 6 patients looked for the button on the visit
+      itself and never opened the page.
+    - **What I changed:** I put "Change time" on the visit card, next to the
+      date.
+    - **Result:** the next 5 patients all moved a visit without help.
+    ```
+
+    The H3 and the labels alone tell the story.
 - **Rejected iteration, named and costed.** The strongest recurring
   shape in the sample, found independently in three cases: iteration 1
   described → the specific way it failed (API bloat, user confusion,
@@ -147,8 +175,9 @@ does not. This is the basis for the decision-card limit in
 - **Numbered annotations on a screenshot** instead of paragraphs about
   the UI: 3–5 callouts, each naming an element and the reason it is that
   way. Replaces prose; doesn't duplicate it.
-- **Version labels on images** ("first iteration" / "shipped") let a
-  pair of images carry an iteration story with almost no text.
+- **Labels on a pair of images** that say what each one shows ("separate
+  page" / "button on the visit") carry an iteration story with almost no
+  text.
 - **One diagram carrying the argument.** A single journey/curve figure
   that links findings to intervention points can replace several
   paragraphs — but only if the caption says what to conclude.

@@ -44,6 +44,9 @@ took from the rest, and whether you would read on.
 Quote the words that answer each question. If you have to guess, write
 "not stated".
 
+Then take each H3 in Solution. Write the question it makes you ask, and check
+whether the labels and bullet openings under it answer that question.
+
 Pass 2 — open the page. Check whether Context or Problem answers a question
 that the scan didn't. Read the parts pass 1 made you want to read, and notice where
 you would have stopped.
@@ -54,8 +57,9 @@ Report, briefly, in this order:
    the body", or "not stated". Then the names and terms used before they are
    explained, including those only a non-designer recruiter wouldn't know.
 2. **The story in five lines or fewer**, from pass 1 only. If a link is
-   missing, say where the story breaks. Name the headings and bullet openings
-   that told you nothing.
+   missing, say where the story breaks. Name the headings, labels and bullet
+   openings that told you nothing. For each H3 in Solution, name the bullets
+   that don't answer it.
 3. **Where you'd stop reading**, and why: a heavy block, repetition, an
    unclear point. Name every paragraph you skipped or skimmed rather than
    read, and say what form would have stopped you skipping it: a split, a

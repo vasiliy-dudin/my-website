@@ -106,7 +106,7 @@ Three tools on the site, each with one job. They exist so a reader who won't rea
 - Every claim should be verifiable or illustratable.
   - Stronger: "6 out of 8 participants could not find the notification settings"
   - Weaker: "users were confused by the settings"
-- Specific numbers — even small ones — are more convincing than vague quantities: "3 prototype iterations" beats "several iterations".
+- Specific numbers — even small ones — are more convincing than vague quantities: "3 interactive prototypes" beats "several prototypes".
 - Where metrics are not available, describe observable behaviour changes or qualitative shifts. Do not replace absent data with generalisations about "improved experience."
 
 ---

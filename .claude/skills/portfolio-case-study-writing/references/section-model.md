@@ -76,7 +76,7 @@ that fits:
 | Two or more parallel points in a sentence or paragraph | Make a list |
 | Several paragraphs or bullets, each with its own job (cause, trade-off, result) | Start each with a bold label |
 | More than 120 words under one heading | Add H3s that state the point of each part |
-| Two versions or options compared in words | Before / after images, or a carousel with version labels |
+| Two versions or options compared in words | Before / after images, or a carousel |
 | Text that describes what is on a screen | An annotated image or a caption |
 | A number inside a sentence that is the main result | `ImpactRow` |
 | A quote or a restriction that explains several decisions | A callout |
@@ -152,18 +152,32 @@ section edit: report it.
   alone, without the rest of the text.
 - **Open with the words that carry the meaning.** The first five words of a
   bullet name the thing, the action or the finding. Not "After launch, the
-  product manager increased…" but "Purchases grew after…".
-- **Labels name the content of this case:** `**Suspected cause:**`,
-  `**Trade-off:**`. Don't repeat one set of labels in every card.
-- **Connected reasoning stays a paragraph.** Don't break an argument into
-  bullets that lose the "because" between them.
+  product manager increased…" but "Purchases grew after…". In a decision
+  card the label does this job.
+- **A label is clear without the text after it:** `**Suspected cause:**`, not
+  `**Suspected:**`. Labels for decision cards are listed under Decision card.
+- **Keep the "because".** Don't break an argument into bullets that lose the
+  link between them. Either the labels show the link, or the text stays a
+  paragraph.
 - **A key fact never sits only in a place readers skip:** the end of a
   bullet, the second slide of a carousel, or an image without a caption.
 - **Explain at first use.** Explain a product name, abbreviation, industry
   word or part of the interface in one clause where it first appears,
   counting from the header down. When a decision depends on data, such as
   filter fields or a chart, say what the data means to its user.
-- **One name per thing.** After the first use, keep the same word.
+- **One name per thing.** After the first use, keep the same word everywhere:
+  My role, Process, Solution, captions, carousel labels and link text.
+  Versions get names, not numbers: call the design by what it was ("separate
+  filter block"), never "v1" or "first iteration". Record the names in
+  `facts.md` under Page decisions.
+- **Different things keep different names.** Before you replace a word, check
+  what it means in that sentence. A layout is how the page is arranged; an
+  interactive prototype is what respondents clicked through in a test.
+- **Write "interactive prototype", not "prototype" alone,** when respondents
+  or the team used a clickable model: "Ran 15 usability sessions on two
+  interactive prototypes". Never call a static design a prototype: name it
+  by what it is, such as wireframe, layout or mock-up. If `facts.md`
+  doesn't say whether it was clickable, ask.
 - **Each fact lives in one section.** Another section may refer to it in a
   clause. Reasoning for a decision lives in Solution.
 - **What one section promises, another keeps.** If Research says a finding
@@ -264,29 +278,60 @@ goal with its target number, or a restriction that shaped a later decision.
 
 ### Decision card
 
-An H3, the text and one visual with a caption. A card is a selection from the
-facts, not a summary of them.
+An H3, the text and one visual with a caption. A card tells one short story:
+the H3 makes a claim, and every bullet answers a question that the claim
+raises. A card is a selection from the facts, not a list of everything true
+about the decision.
 
-The default form is 3–5 bullets, each starting with a bold label. Use another
-form only when it fits this decision better: 2–4 short paragraphs when each
-point follows from the previous one, or one sentence and a short list when one
-decision has several separate reasons.
+Write it in this order:
 
-Choose what goes in from this list. The first three are always there:
+1. **H3.** What was decided, and why or after what.
+2. **Questions.** List what a reader who has read only Context, Problem and
+   this H3 would ask next. Usually: what was there first, what was wrong with
+   it, what changed, did it help.
+3. **Bullets.** 3–5, one per question, in the order the reader asks. Each
+   starts with a bold label that says which question it answers.
+4. **Leftovers.** A bullet that answers none of the questions doesn't belong
+   here, even if it is true and interesting. Move it to Process, or cut it and
+   record it in the cut log.
 
-- the decision, also stated in the H3;
-- why this option;
+Labels to start from. Adapt the words to the story. The same labels may repeat
+from card to card: that helps a reader who scans.
+
+| The bullet answers | Label |
+|---|---|
+| What was there first? | `What I tried first`, `What I planned` |
+| What was wrong with it? | `What confused respondents`, `What got in the way` |
+| What was done about it? | `What I changed`, `What we chose instead` |
+| What was lost? | `What users lost`, `What it cost` |
+| Did it help? | `Result` |
+
+A label is clear when it is read straight after the H3, without the bullet. These
+are not clear: a version number ("v1"), a verb alone ("Explored", "Checked"), a
+quality without its subject ("Fewer elements").
+
+**A change and its reason stay together.** For every change, the card names the
+difficulty it removes. When you shorten a card, cut both or keep both. If
+`facts.md` doesn't say which difficulty a change removed, ask. Don't work it
+out from screenshots.
+
+The answers have to include:
+
+- the decision and why this option;
 - who proposed or decided it, as "I" or "we";
-- the option that was rejected, and why. Always on the first card;
-- the constraint that shaped it;
-- the trade-off: what was given up, and why that was acceptable;
-- one piece of evidence: a test result, a metric or observed behaviour;
-- at most one quote.
+- on the first card, the option that was rejected, and why.
 
-**A rejected version** is the strongest card when there was one: what
-version 1 was, how exactly it failed, what replaced it, and whether the
-replacement worked. Label the images with versions. If the evidence of
-failure came after launch, name the measurement period.
+Add these when they answer one of the questions: the constraint, the
+trade-off and why it was acceptable, one piece of evidence, at most one
+quote.
+
+Use another form only when question labels don't fit the decision, for example
+one sentence and a short list when one decision has several separate reasons.
+The links between the H3 and the text stay the same.
+
+A rejected version makes the strongest card. Name each version by what it was
+("a separate filter block"), not by a number, in the text and on the images. If
+the evidence of failure came after launch, name the measurement period.
 
 ### Ranking decisions
 

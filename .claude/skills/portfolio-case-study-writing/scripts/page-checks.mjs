@@ -21,6 +21,9 @@ const HEADING_WORD_LIMIT = 10;
 const REQUIRED_SECTIONS = ["Context", "Problem", "My role", "Solution", "Outcome"];
 const SECTION_ORDER = ["Context", "Problem", "My role", "Discovery research", "Process", "Solution", "Outcome", "Reflection"];
 const STARTS_WITH_EMPHASIS = /^(?:\*\*|==|!!)/;
+const LABEL = /^\*\*(.+?):?\*\*/;
+const UNCLEAR_LABEL = /^(?:v\d+|(?:version|iteration) \d+|(?:first|second) (?:version|iteration|design)|explored|checked|tested|shipped|changed)$/i;
+const VERSION_NUMBER = /\bv\d+\b/i;
 const LEFTOVER = /\[(?:GAP|ADD|TODO|X\]|Placeholder|ДОБАВИТЬ)[^\]]*\]?|\bTODO\b/gi;
 const TERM_VARIANTS = [
 	["respondent", "participant", "tester"],
@@ -73,6 +76,12 @@ function checkBlock(block, place) {
 	return [...sizeProblems, ...tooManySentences, ...longSentences];
 }
 
+function checkCardLabels({ part, place }) {
+	const labels = part.blocks.map((block) => block.text.match(LABEL)?.[1].replace(/:$/, "")).filter(Boolean);
+	const unclear = labels.filter((label) => UNCLEAR_LABEL.test(label));
+	return unclear.map((label) => `CHECK ${place}: label "${label}" says nothing without the text after it. Name what the bullet answers`);
+}
+
 function countPlainParagraphsInRow(blocks) {
 	let longest = 0;
 	let current = 0;
@@ -90,7 +99,7 @@ function checkPart({ part, place }) {
 	const paragraphsInRow = countPlainParagraphsInRow(part.blocks);
 	const captions = part.attributes.filter(({ key }) => key === "caption");
 	return [
-		...(isCard ? [] : checkSize(place, "text under one heading", partWords(part), TEXT_UNDER_HEADING_WORD_LIMIT, "Add H3s or change the form")),
+		...(isCard ? checkCardLabels({ part, place }) : checkSize(place, "text under one heading", partWords(part), TEXT_UNDER_HEADING_WORD_LIMIT, "Add H3s or change the form")),
 		...(paragraphsInRow > PLAIN_PARAGRAPHS_IN_A_ROW_LIMIT ? [`BLOCK ${place}: ${paragraphsInRow} paragraphs in a row with nothing to catch the eye. Add a label, a list, an H3 or an image`] : []),
 		...(items > ITEMS_IN_LIST_LIMIT ? [`BLOCK ${place}: ${items} bullets, limit ${ITEMS_IN_LIST_LIMIT}. Group them under H3s`] : []),
 		...checkSize(place, "heading", countWords(part.heading ?? ""), HEADING_WORD_LIMIT, "Shorten it"),
@@ -115,6 +124,13 @@ function checkShortPage(words) {
 function checkLeftovers(page) {
 	const source = JSON.stringify([page.header, page.sections]);
 	return [...new Set(source.match(LEFTOVER) ?? [])].map((leftover) => `CHECK Leftover on the page: ${leftover}`);
+}
+
+function checkVersionNumbers(page) {
+	return listParts(page).flatMap(({ part, place }) => {
+		const texts = [part.heading ?? "", ...part.blocks.map((block) => plainText(block.text)), ...part.attributes.map(({ value }) => value)];
+		return texts.filter((text) => VERSION_NUMBER.test(text)).map((text) => `CHECK ${place}: version number in ${quote(text)} Name what the version was`);
+	});
 }
 
 function checkTermVariants(page) {
@@ -153,6 +169,7 @@ export function findProblems(page) {
 		...page.sections.flatMap(checkSectionLength),
 		...listParts(page).flatMap(checkPart),
 		...checkLeftovers(page),
+		...checkVersionNumbers(page),
 		...checkTermVariants(page),
 	];
 }

@@ -39,7 +39,7 @@ replace the file yourself.
 | Situation | Form |
 |---|---|
 | One image carries a decision or a finding | Single `image` with a caption |
-| Two versions of one artefact, compared | `carousel`, slides labelled with the versions |
+| Two versions of one artefact, compared | `carousel`, each slide labelled with what it shows, not a version number |
 | 3–4 artefacts of one kind, supporting rather than deciding | `carousel` |
 | A dense UI screenshot that needs explaining | Single image with 3–5 numbered annotations baked into it |
 | The image only shows that work happened | Cut it |
