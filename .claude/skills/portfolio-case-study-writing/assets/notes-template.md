@@ -13,6 +13,8 @@ and only what you confirm there is used for writing.
 
 The headings below are suggestions. Delete, rename or ignore them.
 
+## The product, who uses it, and what it was like before the project
+
 ## Timeline
 
 ## What happened, in my own words

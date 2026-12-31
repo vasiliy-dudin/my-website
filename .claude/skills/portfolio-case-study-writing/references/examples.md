@@ -5,7 +5,8 @@ September 2026 (sample: 2 strong senior in-house cases, 4 lead-level
 enterprise cases, 1 strong founder side-project, 6 junior/student/agency
 cases used mainly as anti-patterns). These are shapes to reuse, described
 in our own words. Never copy wording, numbers or content from any
-external case. Facts still come only from the case's `facts.md`.
+external case. Facts still come only from the case's `facts.md`. Examples
+marked "invented" are made up to show form.
 
 Sample-derived anchor: in the strong cases, one design decision —
 whatever its domain — takes roughly 100–200 words. Page totals vary
@@ -13,7 +14,7 @@ widely by domain (design-system cases run long); per-decision length
 does not. This is the basis for the decision-card limit in
 `section-model.md`.
 
-## Hero / entry
+## Header
 
 - **Benchmark metrics with a named source.** One strong case leads with
   three conversion metrics, each compared to a market median from a
@@ -24,8 +25,28 @@ does not. This is the basis for the decision-card limit in
   said they would use it" plus "the CEO is very happy" is the
   stakeholders-were-happy failure from `quality_criteria.md`.
 
+## Context
+
+- **The product and the designed thing, not only the company.** Invented
+  example, for form only. The product is a hospital group's booking tool, the
+  designed thing is online rebooking.
+  - Weak: "The client is a leading private healthcare provider with 2 million
+    patients. The project aimed to improve the digital experience." Nothing
+    names the tool, its users or what was designed, and the reader assumes
+    the work reached 2 million people.
+  - Strong: "SlotCare is ==a web tool where patients book visits== to the
+    group's 14 clinics. I designed online rebooking, so
+    patients can move a visit without phoning the clinic." The hospital group
+    itself is described in the header.
+
 ## Problem
 
+- **What was wrong, then why it mattered.** Same invented product.
+  - Weak: "Call centre costs were too high. Goal: cut calls by 20%." The
+    reader can't tell who called or why.
+  - Strong: "Patients could book a visit in SlotCare but not move it. To
+    change a Tuesday appointment to Thursday, they had to phone the clinic.
+    These calls took up a third of the call centre's time."
 - **Quantify the problem from evidence, not adjectives.** A strong case
   states the problem as observed segments with numbers ("7 of 10 users
   lost profit because they missed errors; 2 of 10 earned nothing"),
@@ -73,8 +94,7 @@ does not. This is the basis for the decision-card limit in
 - **Rejected iteration, named and costed.** The strongest recurring
   shape in the sample, found independently in three cases: iteration 1
   described → the specific way it failed (API bloat, user confusion,
-  compatibility conflicts) → iteration 2 → what the fix cost. This is
-  the second card type in `section-model.md`.
+  compatibility conflicts) → iteration 2 → what the fix cost.
 - **Show how the decision was made when a method existed.** One case
   names its selection rules: a reuse threshold for keeping elements, an
   accessibility filter, a similarity threshold with its cutoff value.
@@ -102,7 +122,7 @@ does not. This is the basis for the decision-card limit in
   anecdotal, not yet measurable, projected. One case does this while
   explicitly declining to invent a retention number — and reads more
   senior for it.
-- **Benchmarked metrics with named source** (see Hero) — the strongest
+- **Benchmarked metrics with named source** (see Header) — the strongest
   positive-outcome form in the sample.
 - **An unmeasurable effect stated as such** beats a big number with no
   baseline, period, or source. One case pairs a hard number with a

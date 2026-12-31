@@ -85,6 +85,7 @@ A strong summary:
 
 Applies to featured case studies (tier 1 below). A strong case study:
 
+* Says at the top what the product is, who uses it and what I designed. The company's name and size don't answer this
 * Makes the problem clear before any solution — why it mattered to users *and* to the business
 * Shows my own thinking and decisions, not just the team's output
 * Explains what options were considered and why one was chosen

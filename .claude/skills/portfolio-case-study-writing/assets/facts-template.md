@@ -24,6 +24,26 @@ yet checked by the designer).
 | My role and scope | | |
 | Tools | | |
 
+## Product and situation
+
+The designer knows these facts so well that they are easy to leave out.
+Fill the first four rows for every case. Use the last row only if there is
+something to put in it.
+
+| Fact | Value | Status |
+|---|---|---|
+| Product: what it is, its stage and scale (not the company's) | | |
+| Who uses it, and to do what | | |
+| Before the project: what was wrong or missing, with one real example | | |
+| Designed thing: what I made or changed, in one sentence | | |
+| Anything else the reader needs: who pays for what, restrictions, why this team | | |
+
+Words a recruiter from another industry wouldn't know, including names of
+data in the interface:
+
+| Word | Explanation in one clause |
+|---|---|
+
 ## Problem
 
 - Business problem:
@@ -45,7 +65,7 @@ Copy this block for each decision.
 - Alternatives considered:
 - Trade-off accepted:
 - Evidence (test, metric, observed behaviour):
-- Who decided (me / team / PM / management / legal):
+- Who proposed it, and who decided (me / team / PM / management / legal):
 - Constraint involved (legal, business, technical):
 - Visual:
 

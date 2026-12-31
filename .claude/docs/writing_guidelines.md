@@ -14,9 +14,23 @@ Guidelines for the text quality and style of product design case studies — foc
 
 ## How case studies are actually read
 
-- Readers scan first: they read headings, subheadings, the first sentence of each paragraph, and any highlighted content. Full reading only happens if scanning caught their interest.
-- Reviewers skim before deciding to read deeply. No evidence supports a specific seconds figure — but the product, problem, and role must be clear from a quick scan regardless.
-- Hiring managers and design managers review many case studies in parallel. They will not work to extract meaning from dense or ambiguous writing.
+Three kinds of people read a case study:
+
+| Reader | What they know | What they look for | Where they look |
+|---|---|---|---|
+| Recruiter or HR | Not a designer, often doesn't know the industry | What the product is, the role, the level, a result | Header, headings, metrics |
+| Hiring design manager | Knows design and business, compares many candidates | Decisions, who made them, trade-offs, outcome | Card headings, bold labels, captions |
+| Product designer on the panel | Knows the craft and doubts polished stories | What was tried, what failed, what limited the choice | Images, captions, Process, cards |
+
+How they read:
+
+- **They scan.** The eye goes to headings, the first words of a line, bold and highlighted phrases, lists, numbers and images. Most of the body text is never read.
+- **They give the page one to three minutes.** This is a working assumption, not a measured figure. They won't read the whole page in that time. It has to be easy to look over, so that they find the parts worth reading.
+- **They skip blocks, not words.** A paragraph that looks heavy is skipped whole, together with the key fact inside it.
+- **They don't go back.** An unexplained word or a missing step isn't looked up. The reader moves on, or leaves.
+- **Many read English as a second language,** some on a phone. Common words and short sentences lose nobody.
+
+So a page needs both a limited length and a clear visual hierarchy, and the text has two layers. The scanned layer (headings, opening words, labels, captions, metrics) tells the whole story. The body adds proof for whoever stops to read.
 
 ---
 
@@ -24,10 +38,11 @@ Guidelines for the text quality and style of product design case studies — foc
 
 - One paragraph, one idea.
 - Long sentences are the commonest way a length limit gets defeated. Counting sentences without counting their length just produces longer sentences.
-- Length problems are usually selection problems. When a draft is too long, remove the least important point first; tighten sentences second; split paragraphs last.
+- Too much text is a selection problem. When a draft is over its length limit, remove the least important point first and tighten sentences second.
+- A heavy block is a structure problem. When the length is fine but a paragraph looks like a wall, split it, make a list, add a label or a subheading, or move a description into a caption.
 - Readability depends on paragraph weight, not sentence count. Three sentences with multiple subordinate clauses can be harder to scan than five short ones. Ask: does this paragraph create a wall of text on screen? Would a scanning reader skip it?
-- If a paragraph is too heavy: first shorten and simplify individual sentences. If that isn't enough, remove sentences that restate what came before. Only split into a new paragraph (with a subheading) if the paragraph genuinely covers more than one idea.
-- Short, dense paragraphs signal substance. Long paragraphs signal filler.
+- Aim for up to 40 words in a paragraph. With one idea it may run up to 50. Split it when it is longer or has two ideas. A split needs no subheading. Add one when the text under a heading passes about 120 words.
+- Short paragraphs signal substance. Long paragraphs signal filler.
 - Use bullet lists for genuinely enumerable items, but do not overuse them. If points are logically connected, one tight sentence beats three weak bullets.
 - Keep any single bullet list to a maximum of 5–6 items.
 
@@ -52,12 +67,13 @@ Three tools on the site, each with one job. They exist so a reader who won't rea
 |---|---|---|---|
 | `==text==` | Grey highlight | Scanning aid for long or complex text: marks the skeleton a skimmer follows | As many as the skeleton needs, in parallel places only |
 | `!!text!!` | Green accent highlight | The one thing in a section the reader must not miss | One per section at most, and not in every section |
-| `**text**` | Bold | A key claim inside a paragraph | One per paragraph at most |
+| `**text**` | Bold | A label at the start of a bullet or paragraph, or a key claim inside a paragraph | One per bullet or paragraph at most |
 
 **Grey highlight (`==`)**
 
 - Use it where text is long or dense enough that a reader would skip it otherwise. Short sections don't need it.
 - Highlight the same kind of fragment across parallel items: the opening words of each bullet, naming the activity or finding. Example from Netology Process: `==Three rounds of wireframes== in Figma covering…`
+- Where bullets already start with a bold label, don't add grey.
 - Keep each fragment short (a few words) and at the start of the item. Read in sequence, the highlights alone should tell what the section did.
 
 **Accent highlight (`!!`)**

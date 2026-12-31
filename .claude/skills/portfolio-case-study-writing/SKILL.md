@@ -1,175 +1,211 @@
 ---
 name: portfolio-case-study-writing
-description: Plans, drafts, edits and reviews text for the designer's portfolio case studies on the Eleventy site — Hero, Problem, My role, Discovery research, Process, Solution, Outcome, Reflection, captions and alt text — and builds each case's facts.md. Use it whenever a task touches a case study page or its facts file: writing, rewriting, shortening or reordering a section, auditing a draft, checking seniority signals or AI-sounding prose, even if the words "case study" are not used.
+description: Plans, drafts, edits and reviews text for the designer's portfolio case studies on the Eleventy site — header, Context, Problem, My role, Discovery research, Process, Solution, Outcome, Reflection, captions and alt text — and builds each case's facts.md. Use it whenever a task touches a case study page or its facts file: writing, rewriting, shortening or reordering a section, auditing a draft, checking whether a reader understands the product and the problem, checking seniority signals or AI-sounding prose, even if the words "case study" are not used.
 ---
 
 # Portfolio case study writing
 
-Turns facts the designer provides into short, scannable case study pages.
+Turns facts the designer provides into case study pages with a clear visual
+structure, which make sense to a reader who only scans them.
 
-Earlier drafts failed in two ways: text was written before anyone decided
-which design decisions mattered, and nothing limited length. So the order
-here is fixed: facts first, then a plan the designer approves, then text
-written into fixed slots, then review by readers who don't share the
-writer's context.
-
-## Sources
-
-| File | What it is | Read when |
-|---|---|---|
-| `facts.md` next to the case page | The only source of facts the page may use | Always, first |
-| `notes.md` next to the case page | The designer's raw material, any language, any structure | Facts mode; and to resolve a `[GAP]`, never as a direct source for text |
-| `references/section-model.md` | Slots, limits and ordering rules per section | Before planning or drafting |
-| `references/examples.md` | Per-section patterns and anti-patterns from strong external cases, plus one annotated bad example | Before drafting any section |
-| `references/visuals.md` | Image budget, carousel rules, callout rules, available shortcodes | Before adding or changing any image, carousel or callout |
-| `.claude/docs/writing_guidelines.md` | Voice, paragraphs, headings, emphasis (bold, `==` and `!!` highlights), AI patterns | Before drafting |
-| `.claude/docs/quality_criteria.md` | Specificity test, attribution, provenance, negative results, captions | Before drafting; when judging a claim |
-| `references/quality-flags.md` | Word tiers and how to flag | When reviewing word choice |
-| `.claude/docs/decisions_portfolio.md`, `decisions_rules.md` | Pre-made verdicts, verdict scale | When a "should we…" question comes up |
-| `.claude/docs/my_profile.md`, `market_context.md` | Background | Only if positioning is in question; never a source of case facts |
-
-## Ground rules
-
-- **Facts come from `facts.md` and the designer's answers in this
-  session.** A figure that appears only in the page draft or in
-  `notes.md` counts as unconfirmed: earlier AI rewrites have changed
-  numbers before. `notes.md` is where facts are found; `facts.md` is
-  where they become usable, with a status.
-- **A missing fact becomes `[GAP: question]`.** Keep writing around it.
-  A plausible guess is worse than a visible gap, because it survives
-  into a live walkthrough the designer can't defend.
-- **Examples show form and length only.** Never carry their content,
-  numbers or wording into another case.
-- **Briefs, guides and old recommendation files give direction only.**
-  Don't reuse their sentences or template phrases.
-- **No retrofitting.** Don't add methods, tools or AI use that weren't
-  part of the project.
-- **NDA work:** anonymise and redact in place; never a "can't show this"
-  placeholder.
-- **British English throughout.** The ATS spelling exception is for CV
-  keywords only; keyword mirroring is a CV mechanic, not a case study one.
+The designer should not have to check the text again. Earlier drafts were
+reviewed once and later rewrites weren't, so mistakes surfaced only when the
+designer asked. That is why every text goes through the quality gate below
+before the designer sees it, including one rewritten paragraph and a variant
+shown in the chat.
 
 ## Choose the mode
 
-- **Small edit** — one sentence, a caption, alt text, word choice. Edit
-  directly and return a Before / After table with a Reason column. Skip
-  the phases.
-- **Facts mode** — `facts.md` is missing, or the designer wants to add
-  or correct information. Run the facts interview.
-- **Section mode** — write, rewrite, shorten or reorder one or more
-  sections, or audit a page. Run phases 1–4.
+| Mode | When | Steps |
+|---|---|---|
+| Small edit | Up to three sentences, captions or alt texts | Edit, quality gate, Before / After table with a Reason column |
+| Section edit | Write, rewrite or shorten one section; section order and choice of decisions stay | Draft, quality gate, review, deliver |
+| Page work | A new page, several sections, another order or other decisions | Plan and stop, then draft, quality gate, review, deliver |
+| Audit | The designer asks what is wrong and hasn't asked for edits | Plan without the structure options, quality gate and both reviewers. No edits |
+| Facts | `facts.md` is missing, or the designer adds or corrects information | Facts interview |
 
-If `facts.md` is missing or has open questions that block the requested
-section, run the facts interview first and say why.
+In every mode that changes text, first save a copy of the page to a temporary
+file outside the repository. The quality gate compares with it.
+
+If the designer asked for a proposal, show the text in the chat after the
+quality gate and wait before writing it to the page.
+
+Run the facts interview first, and say why, when `facts.md` is missing or
+lacks a fact that the requested text can't do without. For Context and
+Problem, those are the facts that answer the reader questions in the section
+model. In an audit, list the missing facts as questions instead.
+
+## Read only what the task needs
+
+Read each file once per session. Where sections are named, read only those.
+
+| File | Small edit | Section edit | Page work, audit |
+|---|---|---|---|
+| The case page | Whole | Whole | Whole |
+| `facts.md` next to it | Blocks about the edited text | Context, Product and situation, Page decisions, blocks about the section | Whole |
+| `references/section-model.md` | Limits, Rules for every section | Whole | Whole |
+| `.claude/docs/writing_guidelines.md` | — | Whole | Whole |
+| `.claude/docs/quality_criteria.md` | — | "Attribution" | The core test, "Attribution", "Metric provenance", "Criteria for strong portfolio case study content", "Criteria for visuals" |
+| `references/examples.md` | — | The target section | The sections you draft, "Bad example" |
+
+Read the rest only when the case comes up:
+
+- `notes.md` next to the page: in the facts interview, to resolve a `[GAP]`,
+  and to check who proposed a decision. Search it, don't read it whole. It is
+  the designer's raw material and never a direct source for text.
+- `references/visuals.md`: before changing an image, carousel or callout.
+- `references/quality-flags.md`: when judging word choice.
+- `.claude/docs/decisions_portfolio.md`, `decisions_rules.md`: for a "should
+  we…" question. If no row covers it, use the four-step test, and once the
+  designer settles it, propose a new row.
+- `.claude/docs/my_profile.md`, `market_context.md`: only for positioning,
+  never for case facts.
+
+## Ground rules
+
+- **Facts come from `facts.md` and the designer's answers in this session.**
+  A figure found only in the page draft or in `notes.md` is unconfirmed:
+  earlier AI rewrites have changed numbers.
+- **A missing fact becomes `[GAP: question]`.** Keep writing around it. A
+  plausible guess is worse than a visible gap, because the designer can't
+  defend it in an interview.
+- **Examples and old briefs give form and direction only.** Never carry
+  their content, numbers or wording into a case.
+- **No retrofitting.** Don't add methods, tools or AI use that weren't part
+  of the project.
+- **NDA work:** anonymise and redact in place; never a "can't show this"
+  placeholder.
+- **British English.** The US spelling exception is for CV keywords only.
 
 ## Facts interview
 
-1. If `facts.md` doesn't exist, copy `assets/facts-template.md` next to
-   the case page as `facts.md`. If `notes.md` doesn't exist either,
-   copy `assets/notes-template.md` there too and ask the designer to
-   drop whatever they have into it before the interview.
-2. Pre-fill `facts.md` from `notes.md` and the page draft. Mark every
-   pre-filled line `from draft — unconfirmed`. Write `facts.md` in
-   English even when the answers come in Russian, so its wording can
-   flow into the page.
-3. Put conflicts between sources (two versions of one metric, two team
-   sizes) at the top of Open questions.
-4. Ask one question at a time, most important first: conflicts, then
-   each decision's why, alternatives and trade-off, then evidence. Use
-   the AskUserQuestion tool when the answer is one of a few options.
-   "Don't know / not recorded" is a valid answer: record it and move on.
-5. Write each answer into `facts.md` straight away, so nothing lives only
-   in the chat.
+1. If `facts.md` or `notes.md` doesn't exist, copy it from
+   `assets/facts-template.md` or `assets/notes-template.md`. Ask the designer
+   to drop raw material into `notes.md` first.
+2. Pre-fill `facts.md` from `notes.md` and the page draft, in English. Mark
+   every pre-filled line `from draft — unconfirmed`.
+3. Put conflicts between sources at the top of Open questions.
+4. Ask one question at a time: conflicts, then the "Product and situation"
+   table, then each decision's why, alternatives, trade-off and who proposed
+   it, then evidence. Use AskUserQuestion when the answer is one of a few
+   options. Skip what doesn't apply to this project. "Not recorded" is a
+   valid answer: write it down and don't ask again.
+5. Write each answer into `facts.md` straight away.
 
-Designers usually feel they have already said everything. What is
-normally missing is why a decision was made, what else was considered,
-and what proved it. Ask about those, not for more description of what
-was built.
+Designers usually feel they have said everything. What is missing is what
+the product is and how things were before the project, because both seem
+obvious to them, and then why a decision was made, what else was considered
+and what proved it.
 
-## Phase 1 — Plan, then stop
+## Plan, then stop
 
-Read `facts.md`, the whole page (every section, not only the target) and
-the section model. Reply with:
-
-1. **Story map.** One line per H2: what a skimming reader takes from it
-   now.
+1. **Story map.** The reader questions, each with the page's answer or "not
+   stated". Then one line per H2: what a scanning reader takes from it.
 2. **Decision inventory** (for Solution work). Table: decision | why |
    alternatives | trade-off | evidence | owner, each cell ✓ / partial / ✗
-   according to `facts.md`. Ranked by the criteria in the section model.
-3. **Two structure options** for the target section, each with the
-   strongest argument against it, and a recommendation. Self-critique
-   belongs here, on plans, where it is cheap — not as a section in the
-   final reply.
-4. **Page issues.** Contradictions, numbers that differ between sections
-   or from `facts.md`, content duplicated across sections, promises one
-   section makes that another doesn't keep.
-5. **Blocking questions.** Only gaps that block the recommended option;
-   five at most.
+   according to `facts.md`, ranked by the section model.
+3. **Two structure options** for the target, each with the strongest
+   argument against it, and a recommendation.
+4. **Page issues.** What the quality gate finds on the whole page, and
+   choices under Page decisions that contradict the section model. Those
+   choices stay in force until the designer changes them.
+5. **Blocking questions.** Five at most.
 
-Then stop and wait. The designer's choice of decisions and their order is
-the input for phase 2, so drafting in the same turn wastes the draft.
-Record the answers and choices in `facts.md` under Page decisions.
+Then wait. Record the designer's choices in `facts.md` under Page decisions.
 
-## Phase 2 — Draft
+## Draft
 
-- Write into the slots from the section model and stay inside the
-  limits. Limits are counted in sentences and bullets, not words, so they
-  can be checked by eye.
-- If the material doesn't fit, drop whole points, least important first.
-  Don't squeeze everything into denser sentences: a longer sentence is
-  not a shorter card. Record what you drop in the cut log.
-- Selection is the job. `facts.md` will hold more than the page can
-  carry, and a fact being true, interesting and confirmed is not a
-  reason to include it. Expect to leave most of the file unused.
-- Add emphasis last, once the text is final. Use the rules in
-  "Emphasis: bold and highlights" in `writing_guidelines.md`:
-  - `==grey==` marks the skeleton of a long or dense section;
-  - `!!accent!!` marks the one thing a section must not lose;
-  - bold marks one claim per paragraph.
+1. Write the scan view first: the heading, the opening words of each bullet
+   or paragraph, the caption. If it doesn't tell the story alone, change
+   these words first, then the choice and order of points.
+2. Fill in the rest within the limits. Selection is the job: most of
+   `facts.md` stays unused. Give each point its own short paragraph, bullet or
+   caption. For text over a limit, follow "When text is over a limit" in the
+   section model.
+3. For a new or rewritten section, run the `humanizer` skill once. Facts, "I"
+   and "we", British spelling, bold labels and limits must survive it.
+4. Add emphasis last, by the rules in `writing_guidelines.md`.
 
-  Emphasis helps a skimmer through text that has to be long. It doesn't
-  excuse text that could be shorter.
-- Mark missing facts `[GAP: …]`. Before asking the designer, search
-  `notes.md` for the answer; if found, propose it and record it in
-  `facts.md` once confirmed.
-- Run one pass of the `humanizer` skill. Keep its rhythm changes, but
-  facts, I/we attribution, British spellings and slot limits must
-  survive. If it adds sentences, keep the shorter version.
+## Quality gate
 
-## Phase 3 — Review
+Run it on every text before the designer sees it. Text that exists only in
+the chat goes into a temporary copy of the page first.
 
-Run both subagents in parallel on the drafted page:
+**1. Script.** From the repository root:
 
-- `fact-checker` — give it the page path and the `facts.md` path.
-- `skim-reviewer` — give it the page path only, with no other context.
-  Its value is that it knows only what the page says.
+```
+node .claude/skills/portfolio-case-study-writing/scripts/check-page.mjs <page.md> --facts <facts.md> --before <saved copy>
+```
 
-Then make one revision round:
+- PROBLEMS: fix each one in the text you changed. LENGTH means too many
+  points: remove some. In a section or card you may keep them and tell the
+  designer why; the 900-word page limit has no exceptions. BLOCK means the
+  wrong form: split or restructure. CHECK asks a question: answer it.
+- NUMBERS NOT FOUND: correct the number, or show which facts it adds up from.
+- ABBREVIATIONS: write out or explain each one a recruiter wouldn't know.
+- IN THE PREVIOUS VERSION, NOT IN THIS ONE: numbers, names, and what "I" or
+  "we" did. Restore the fact, or put it in the cut log.
 
-- Fix every fact-checker finding, or turn it into a `[GAP]` question.
-- Apply a reader finding when it concerns clarity, missing context or
-  repetition. Reject it when it conflicts with `facts.md` or breaks the
-  limits, and note why.
-- The revision must not make the page longer. If a fix needs space, cut
-  something else.
+The script can't judge meaning. A number it accepts may still be attached to
+the wrong thing.
 
-One round only. Repeating the same reviewers mostly produces churn, not
-quality.
+**2. Scan view and visual structure.** Read only that part of the script's
+output, as a recruiter who is scanning. If the point of a section can't be
+understood from it, rewrite the headings and opening words. Then look at the
+STRUCTURE lines: does each section have something to catch the eye?
 
-## Phase 4 — Deliver
+**3. Meaning.** Go through the changed text sentence by sentence and answer
+each question. A general reread misses these.
 
-Write the changes to the page file; the VS Code diff is the Before /
-After. In the chat, give only:
+- Which line of `facts.md` does it rest on? Is a guess worded as a guess?
+- Who proposed it and who decided it? Is the designer's part stated, and is
+  someone else's idea not presented as the designer's?
+- Does it contradict a reason or a number elsewhere on the page? Do the parts
+  add up to the total?
+- Would a reader who hasn't seen `facts.md` understand it? Does it say what
+  changed ("the count moved into the heading"), not how good it is ("a
+  simpler layout")?
+- What does the reader lose without it? If nothing, cut it. That includes a
+  problem that didn't happen and a caption that repeats the text.
+- Compared with the saved copy, is a who, a why or a proof gone?
 
-- **GAPs** — questions for the designer, one line each.
-- **Review log** — finding → accepted / rejected, with a one-line reason.
-- **Cut log** — what was removed and from where, so it can be restored.
-- **Flag** — one note if a "Do, flag once" verdict applied.
+Fix what you find and run the script again after the last change. If a
+missing fact is only in `notes.md`, quote it and ask the designer to confirm
+it. Report problems in sections you weren't asked to change; don't fix them.
 
-No summary of the text itself.
+## Review
 
-## Questions no file covers
+Once the text is in the page file, run in parallel:
 
-Classify them with the four-step test in `decisions_rules.md`. Once the
-designer settles one, propose a row for `decisions_portfolio.md` in its
-format (recommendation | verdict | basis).
+- `fact-checker`, always. Give it the page path, the `facts.md` path and the
+  name of the changed section, or "whole page".
+- `skim-reviewer`, for page work and audits, and for a section edit that
+  changed the header, Context, Problem or an H3. Give it the page path and the scan
+  view, which the script prints alone with `--scan`. Nothing else: its value
+  is that it knows only what the page says.
+
+Then make one round of fixes. Fix every fact-checker finding or turn it into
+a `[GAP]`. Apply a skim-reviewer finding about clarity, missing context or
+repetition, unless it conflicts with `facts.md`. The page must not get
+longer: if a fix needs space, cut something else. Pass the quality gate again.
+
+## Deliver
+
+The diff of the page file is the Before / After. In the chat, give only what
+the designer has to act on or might disagree with:
+
+- **GAPs** — questions, one line each.
+- **Problems left** — what the script still reports in the changed text, and
+  why it stays.
+- **Rejected findings** — with a one-line reason.
+- **Cut log** — what was removed and from where.
+- **Noticed elsewhere** — problems in other sections, one line each.
+
+Never say that something was checked if that step didn't run.
+
+## When the designer finds a problem
+
+Don't fix only that sentence. Look for the same kind of problem on the whole
+page, fix it in the text you were asked to change, and list the other places.
+Then say which check should have caught it. If none covers it, propose one
+line for the quality gate or the script.

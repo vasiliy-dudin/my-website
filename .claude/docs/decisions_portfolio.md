@@ -14,6 +14,8 @@ cost decides.
 | 2–3 featured case studies, lighter work in tier 2 | Do | [reported] convergence on 3–4; structure per `quality_criteria.md` |
 | Lead case = clearest outcome and strongest own decisions | Do | see `quality_criteria.md` |
 | First case study front-loads problem and outcome | Do | [reported] problem framing is read closely on first pass |
+| A short Context section before Problem names the product, its users and the designed thing; the header keeps its current rows | Do | [inference] the header describes the company, so a reader can't tell what the product is; Problem keeps its standard name because readers look for it |
+| Default order starts Context, Problem, My role | Do | [inference] role bullets name things that Context and Problem explain; the discipline is already in the header; cheap to reverse |
 | Check the site on mobile | Do | [inference] some first passes happen on mobile; cheap |
 | Case study survives a 10-minute spoken walkthrough | Do | [mechanic] the loop includes a live presentation |
 | Video walkthroughs, motion intros, novel navigation | Ask first | [none] days of work on no evidence |

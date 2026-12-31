@@ -5,19 +5,34 @@ argument for fewer images. It decides which images do a job, and stops
 the page turning into a gallery the reader scrolls past.
 
 **Only use shortcodes the site already has.** Available: `projectSection`,
-`image`, `carousel`, `myRole`, `ImpactRow` / `impact`. Never invent one —
+`image`, `carousel`, `callout`, `myRole`, `ImpactRow` / `impact`. Never invent one —
 an unknown shortcode breaks the build. If a rule below needs a component
 that doesn't exist yet, say so and use the nearest available option.
 
 ## Image budget per page
 
-- Hero: one.
+- Header: one, `cover-wide.jpg`. The template places it under the header
+  rows.
 - Each decision card in Solution: one visual, always.
 - Elsewhere: at most one supporting set, normally the Process artefacts.
 - Anything beyond that is cut.
 
 Every image needs a reason to exist, a caption saying what to look at,
 and alt text. Criteria in `quality_criteria.md`.
+
+## Cover images
+
+`cover-wide.jpg` is the first picture of the product the reader sees. The
+template gives it no caption. Context comes right after it and explains it.
+
+So it shows the designed thing in the product, with interface text in
+English that can be read at 920 px width.
+
+`cover.jpg` is the image on the Projects page card, 450 px wide. It shows
+the product too: brand graphics tell the reader nothing about the work.
+
+If a cover breaks these rules, tell the designer what it should show. Don't
+replace the file yourself.
 
 ## Which form to use
 
@@ -36,10 +51,8 @@ An annotated image may carry one lead-in sentence, and only for what an
 annotation can't hold: what was reused from elsewhere, and what the
 designer's own scope was. Never a summary of what the image shows.
 
-Note on the `image` shortcode: it has no caption parameter, so a caption
-under a single image renders as italic body text. Where the caption is
-essential to the argument, a one-slide carousel is the more reliable
-option until the component gains a caption parameter.
+The `image` shortcode has a `caption` parameter. Use it for the caption
+of a single image.
 
 ## Carousels
 
@@ -67,17 +80,15 @@ Rules:
   caption saying what to look at.
 - Alt text on every slide.
 - At most two carousels per page.
-- Never a carousel for a single image, except where a caption is
-  essential (see the note above).
+- Never a carousel for a single image. Use `image` with `caption`.
 
 Do not use a carousel to keep material that failed the image budget. A
 carousel hides length; it doesn't remove it.
 
 ## Callouts
 
-A callout is a short block set apart from the body. There is no callout
-shortcode on the site yet, so until one exists, propose the content and
-flag that the component is missing rather than inventing markup.
+A callout is a short block set apart from the body. Use the paired
+shortcode `{% callout %}…{% endcallout %}`.
 
 A callout earns its place only when both are true:
 
@@ -105,5 +116,4 @@ Two callouts near each other cancel out — the reason bold in every
 sentence fails.
 
 **Callout text counts against the card and page word budgets.** Moving a
-sentence into a callout does not buy space; if a card is over 120 words,
-a callout inside it keeps it over.
+sentence into a callout does not buy space.

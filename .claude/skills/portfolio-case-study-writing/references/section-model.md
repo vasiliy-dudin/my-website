@@ -1,129 +1,292 @@
 # Section model
 
-Slots and limits for every section of a case study page. Limits are
-defaults, based on a skimming reader and a 10-minute spoken walkthrough;
-they are working estimates, not measured figures. The designer can
-override them per case — record overrides in `facts.md` under Page
-decisions.
+What each section contains and how long it may be. The readers and the way
+they read are described in "How case studies are actually read" in
+`writing_guidelines.md`. A reader gives the page one to three minutes and
+won't read all of it. The page isn't written to be finished in that time. It
+is structured so that a reader who scans it finds the point of every section
+and can stop at whatever interests them.
 
-Target for the whole page: 700–900 words of body text, excluding
-captions and alt text. Treat it as a ceiling, not a quota to fill.
+The designer can override a limit for a case. Record the override in
+`facts.md` under Page decisions.
 
-## Page-level rules
+How strict each limit is:
 
-- **H2 = short standard names** used in the site navigation: My role,
-  Problem, Discovery research, Process, Solution, Outcome, Reflection.
-- **First sentence carries the point.** A reader who sees only H2s, H3s
-  and first sentences should get the whole story.
-- **Each fact lives in one section.** Another section may refer to it in
-  a clause; it doesn't explain it again. Reasoning for a decision lives
-  in Solution, even when an artefact in Process relates to it.
-- **Paragraphs: three sentences at most.**
-- **Sentences: 25 words at most.** A sentence carrying two or three
-  facts joined by semicolons or dashes is over budget even when it is
-  grammatical. Split it, or drop a fact.
-- **A list is a list.** Three or more parallel items become bullets, one
-  line each — never a semicolon chain inside a sentence. Bullets are
-  what makes a decision scannable.
-- **Emphasis follows `writing_guidelines.md`** ("Emphasis: bold and
-  highlights"): `==grey==` for the scanning skeleton of long text,
-  `!!accent!!` for at most one must-see phrase per section, bold for at
-  most one claim per paragraph.
-- **Anything one section promises, another keeps.** If Research says a
-  finding shaped a decision, that decision appears in Solution.
+- **Whole page, 700–900 words:** never go over 900. Under 700 is allowed, but
+  check that nothing important is missing.
+- **Sections and cards:** a guide. Go over when the point needs it, and tell
+  the designer which limit and why.
+- **Paragraph, 40 words:** approximate. A paragraph with one idea may run up to
+  50 words. Split it only if it has two ideas or is longer than that.
 
-## Hero (front matter and first section)
+## Limits
 
-- `title`: the main problem in eight words or fewer.
-- `headerInfo`: company with market position and scale (the reader
-  doesn't know the company), team focus, tools.
-- Main visual.
-- No metrics, no outcome.
+**Length.** How much text there is:
+
+| What | Limit |
+|---|---|
+| Whole page, body text | 700–900 words |
+| Context | 2–4 sentences |
+| Problem | 6 sentences |
+| My role | 3–5 bullets |
+| Discovery research | 1 sentence and 3–4 bullets |
+| Process | 3–6 bullets |
+| Solution intro | 1 sentence or 2–3 bullets |
+| Decision card | 120 words, 7 sentences; 2–3 cards on the page |
+| Outcome, after the metrics | 5 sentences |
+| Reflection | 2–4 bullets, 2 sentences each |
+
+Don't cut a page that is within its limits just to make it shorter: a very
+short case has no room for decisions and evidence. If a page has fewer than
+700 words, check `facts.md` for a decision, a reason or a proof that is
+missing. If nothing important is missing, leave it short and don't pad it.
+
+**Blocks.** How heavy each piece of text is:
+
+| What | Limit |
+|---|---|
+| Paragraph | 40 words, 3 sentences |
+| Paragraphs in a row with nothing between them to catch the eye | 2 |
+| Text under one heading, except a card | 120 words |
+| Bullet | 35 words |
+| Sentence | 25 words |
+| Title, H3 | 10 words |
+| Caption | 20 words |
+
+What catches the eye between paragraphs: a heading, a list, a bold label or
+highlight at the start of a paragraph, an image, a callout, metrics.
+
+Body text is everything except the header, headings, captions and alt text.
+`scripts/check-page.mjs` holds the same limits and marks each problem LENGTH,
+BLOCK or CHECK (a question to answer). Change both together.
+
+## When text is over a limit
+
+**Over a length limit:** there are too many points. Remove whole points,
+least important first, and record them in the cut log. Don't squeeze them into
+denser sentences. When the whole page is over, start with Process.
+
+**Over a block limit, but within the length limit:** the points are fine and
+the form is wrong. Keep the content and change the form. Take the first line
+that fits:
+
+| What you see | What to do |
+|---|---|
+| A paragraph with two ideas | Split it into two paragraphs |
+| Two or more parallel points in a sentence or paragraph | Make a list |
+| Several paragraphs or bullets, each with its own job (cause, trade-off, result) | Start each with a bold label |
+| More than 120 words under one heading | Add H3s that state the point of each part |
+| Two versions or options compared in words | Before / after images, or a carousel with version labels |
+| Text that describes what is on a screen | An annotated image or a caption |
+| A number inside a sentence that is the main result | `ImpactRow` |
+| A quote or a restriction that explains several decisions | A callout |
+| A long sentence | Two sentences |
+
+Choose the form by the content, section by section. Labelled bullets are the
+default for decision cards only.
+
+## What is fixed and what adapts
+
+**Fixed for every case:** the reader questions, the limits, and facts only
+from `facts.md`.
+
+**Adapts to the project:** which optional sections and Problem parts the
+page has, and whether Solution is built from decision cards. If the
+project had no hypothesis, no known cause or no research, leave that part
+out. Don't stretch a fact to fill it and don't write a `[GAP]` for it.
+Write a `[GAP]` only when the fact is needed to answer a reader question or
+to support a claim the page already makes.
+
+## Reader questions
+
+Someone who knows nothing about the project must be able to answer these
+from the page: the first three after Context, the last two after Problem.
+
+1. What is the product? The product is the site, app, tool or system the
+   designer worked on. The company's name or industry isn't an answer.
+2. Who uses it, and to do what?
+3. What did the designer make or change? This is the designed thing.
+4. What was wrong or missing before the project?
+5. Why did that matter?
+
+An answer counts only when the text says it. A guess, an image, alt text or
+a later section doesn't count.
+
+What answers questions 4 and 5 depends on the project:
+
+| Project | What was wrong or missing | Why it mattered |
+|---|---|---|
+| Change to an existing product | What people could do, and where the product stopped them | Lost sales, costs, support load, people leaving |
+| New product or feature | How people did the task without it | The need or opportunity the company saw |
+| Design system or internal tool | How the team worked, and what went wrong | Lost time, errors, inconsistent products |
+| Accessibility or legal requirement | Which requirement failed, and who was blocked | Excluded people, a legal deadline |
+
+If no row fits, answer the questions in the project's own terms.
+
+`.claude/agents/skim-reviewer.md` holds a copy of the five questions. Change
+both together.
+
+## Sections
+
+Default order for new pages and for page work. In the plan, propose another
+order or an extra section when the project needs it, and say why. If an older
+page has no Context or another order, don't change that during a small or
+section edit: report it.
+
+| Section | Include |
+|---|---|
+| Header | Always |
+| Context | Always |
+| Problem | Always |
+| My role | Always. After Problem, because the bullets name things that Context and Problem explain |
+| Discovery research | When the designer ran it personally and it has findings |
+| Process | When it shows something Solution doesn't |
+| Solution | Always |
+| Outcome | Always. If nothing was measured, say so |
+| Reflection | When `facts.md` holds a specific lesson |
+
+## Rules for every section
+
+- **The scan view tells the story.** Headings, the opening words of bullets
+  and paragraphs, highlights, captions and metrics have to make sense read
+  alone, without the rest of the text.
+- **Open with the words that carry the meaning.** The first five words of a
+  bullet name the thing, the action or the finding. Not "After launch, the
+  product manager increased…" but "Purchases grew after…".
+- **Labels name the content of this case:** `**Suspected cause:**`,
+  `**Trade-off:**`. Don't repeat one set of labels in every card.
+- **Connected reasoning stays a paragraph.** Don't break an argument into
+  bullets that lose the "because" between them.
+- **A key fact never sits only in a place readers skip:** the end of a
+  bullet, the second slide of a carousel, or an image without a caption.
+- **Explain at first use.** Explain a product name, abbreviation, industry
+  word or part of the interface in one clause where it first appears,
+  counting from the header down. When a decision depends on data, such as
+  filter fields or a chart, say what the data means to its user.
+- **One name per thing.** After the first use, keep the same word.
+- **Each fact lives in one section.** Another section may refer to it in a
+  clause. Reasoning for a decision lives in Solution.
+- **What one section promises, another keeps.** If Research says a finding
+  shaped a decision, that decision appears in Solution.
+- **H2s are the section names above.** H3s say what was decided or found.
+
+## Header (front matter)
+
+The page shows only `title`, `result`, `description`, `headerInfo` and
+`cover-wide.jpg`. The card on the Projects page shows only `title`,
+`company`, `result`, `labels` and `cover.jpg`. Text in any other field is
+invisible to the reader.
+
+- `title`: the main problem, in words that need no explanation. If the same
+  title could head a case about a completely different piece of work, it is
+  too general.
+- `result` (optional; shown as "Outcome: …"): the main metric, with its goal
+  if there was one. Use it only when the metric's status in `facts.md` is
+  neither `unverified` nor `from draft — unconfirmed`.
+- `description`: company, industry, B2B or B2C.
+- `headerInfo`: keep the rows the page already has. Don't add, remove or
+  rename a row unless the designer asks. A new page gets `About company`
+  (market position and scale, one sentence), `Discipline`, `Timeline` and
+  `Tools`. The product is explained in Context, not here.
+
+## Context
+
+Tells a reader who has never heard of the product what they are looking at.
+It covers only the product and the designer's task. The company is in the
+header, and what was wrong is in Problem.
+
+Context answers reader questions 1–3 in this order:
+
+1. The product by name, what it is, who uses it and to do what. If the problem
+   is about sales or price, also what people pay for.
+2. What the designer made or changed, in one sentence that starts with "I" or
+   "we".
+
+- Write it from "Product and situation" in `facts.md`. The "Context" table
+  there holds the company, dates and team, which belong in the header and
+  My role.
+- One or two short paragraphs, no labels. Highlight the words that say what the
+  product is.
+- Leave out what was wrong, why it mattered, results and reasons for
+  decisions.
+- From the company, use only its name, to show whose product it is ("a tool in
+  Semrush"). Its size, market position and industry stay in the header.
+- If the company and the product are the same thing, describe the part of the
+  product the designer worked on and what people do there, not the whole
+  platform.
+- Don't explain the product again in Problem.
+- Don't let the company's scale pass for the product's. If the product was
+  small, new or in beta, say so.
+- If there was no product before the project, say what the designer was asked
+  to create and for whom.
+
+## Problem
+
+Start with what was wrong or missing, then why it mattered (reader questions
+4 and 5). Then add only what the project had: the cause, the hypothesis, the
+goal with its target number, or a restriction that shaped a later decision.
+
+- If `facts.md` has a real example with values, use it.
+- Name a guess as a guess and say whose it was. It becomes a cause only
+  after the sentence that says how it was checked and by whom.
+- If the size of the problem isn't known, state the problem without a
+  number.
+- If several projects shared one goal, say which part this one covered.
 
 ## My role
 
 - Team via the `myRole` shortcode; never list the team in prose.
-- 3–5 bullets, one line each. Each is one contribution the designer made
-  personally, passes the specificity test, and uses a verb from the
-  attribution table in `quality_criteria.md`.
-
-## Problem
-
-- Five sentences at most, in one or two paragraphs.
-- Slots: business problem and why it mattered → how it was identified
-  and by whom (one sentence) → goal or hypothesis with numbers.
+- Each bullet is one contribution the designer made personally, passes
+  the specificity test, and uses a verb from the attribution table in
+  `quality_criteria.md`.
 
 ## Discovery research
 
-Only if the designer ran it personally.
-
 - One sentence: methods, segments, sample sizes.
-- 3–4 bullets, one finding each, with its number where one exists.
-  Findings, not process.
-- One sentence naming the decisions the findings informed.
+- 3–4 bullets, one finding each, with its number where one exists. Findings,
+  not process. Say which decision a finding informed.
 
 ## Process
 
-- 3–6 one-line bullets: what was done, in order, with methods and
-  numbers. No reasoning.
-- Artefacts in the carousel. Caption: what to look at, 20 words at most.
-  If Solution explains the reasoning, the caption points to it rather
-  than repeating it.
-- Usability testing may be mentioned here in one line; results and the
-  changes they caused belong in Solution.
+- 3–6 bullets: what was done, in order, with methods and numbers. No
+  reasoning, no test results: both belong in Solution.
+- Artefacts in the carousel. The caption says what to look at. If Solution
+  explains the reasoning, the caption points there.
 
 ## Solution
 
-- Intro: what shipped, in user-journey order, purely descriptive — no
-  reasons, no benefits language. Form: one sentence (25 words at most)
-  when the flow is simple; otherwise 2–3 bullets, one line each, one
-  step of the journey per bullet. Never a paragraph. Its job is to
-  answer "what is this feature" so the cards can spend their words on
-  "why". A skimmer who reads only the intro and the H3s should be able
-  to retell how the feature works.
-- 2–3 decision cards, ordered by the ranking below.
-- Implementation reality: two sentences at the end of the section, or
-  its own card if — and only if — it changed a decision. Never appended
-  to a card about something else.
+- **Intro:** what shipped, in the order the user meets it, without reasons
+  or benefits. One sentence, or 2–3 bullets with one step each. A reader who
+  sees only the intro and the H3s can retell how the feature works.
+- **2–3 decision cards**, ordered by the ranking below.
+- **What the build changed** gets its own card only if it changed a
+  decision. Otherwise one sentence at the end of the section, or nothing.
 
 ### Decision card
 
-A card takes one of two shapes. Hard ceiling for either: **120 words,
-three short paragraphs (or two plus a bullet list), seven sentences**,
-excluding the caption. The external sample runs 100–200 words per
-decision, but the long end of that range comes from long-form articles;
-a portfolio page read by a skimming reviewer sits at the short end.
+An H3, the text and one visual with a caption. A card is a selection from the
+facts, not a summary of them.
 
-A card carries **one piece of evidence and at most one quote**. When
-`facts.md` offers several, pick the strongest and leave the rest
-unused — a card is a selection from the facts, not a summary of them.
+The default form is 3–5 bullets, each starting with a bold label. Use another
+form only when it fits this decision better: 2–4 short paragraphs when each
+point follows from the previous one, or one sentence and a short list when one
+decision has several separate reasons.
 
-**Shape A — choice.** Options existed; one was chosen.
+Choose what goes in from this list. The first three are always there:
 
-| Slot | Limit | When |
-|---|---|---|
-| H3 | 10 words or fewer; states the decision or its reason | Always |
-| The decision | 1 sentence, directly under the H3 | Always |
-| Constraint or context | 1–2 sentences | When it shaped the decision |
-| Options considered | Up to 3 bullets, one line each, each with its verdict | Always on the first card; on others when they existed |
-| Why this option | 1 sentence | Always |
-| Trade-off | 1 sentence: what was given up, why that was acceptable | When one existed |
-| Evidence | 1–2 sentences: test result, metric, observed behaviour | When it exists; otherwise `[GAP]` or omit |
-| Visual and caption | Caption of 20 words at most | Always |
+- the decision, also stated in the H3;
+- why this option;
+- who proposed or decided it, as "I" or "we";
+- the option that was rejected, and why. Always on the first card;
+- the constraint that shaped it;
+- the trade-off: what was given up, and why that was acceptable;
+- one piece of evidence: a test result, a metric or observed behaviour;
+- at most one quote.
 
-If everything true about the decision won't fit, that is the normal
-case, not a signal to stretch the card.
-
-**Shape B — rejected iteration.** Something was built or designed, then
-replaced. Slots: what iteration 1 was (1 sentence) → the specific way it
-failed, with evidence (1–2) → what replaced it and why (1–2) → what the
-fix cost, if anything (1) → visual pair labelled with versions. Same ceiling. When the evidence of failure is post-launch data, name
-the measurement period. A shape B card never also carries
-implementation reality — that has its own place below.
-
-When a decision was made by a stated method — a threshold, a filter, a
-selection rule — name the method in one sentence; it convinces more
-than the result.
+**A rejected version** is the strongest card when there was one: what
+version 1 was, how exactly it failed, what replaced it, and whether the
+replacement worked. Label the images with versions. If the evidence of
+failure came after launch, name the measurement period.
 
 ### Ranking decisions
 
@@ -132,79 +295,40 @@ Rank candidates by how many of these they meet:
 1. Real alternatives were considered and a trade-off was accepted.
 2. A constraint or disagreement outside design shaped it (legal,
    management, engineering, business).
-3. There is evidence: a test result, a metric, observed behaviour.
+3. There is evidence.
 4. The designer owned or drove it.
 
-Chronology doesn't decide order. A post-launch iteration is a card like
-any other and opens the section only if it ranks highest. When two
-cards rank equally, order them by the user journey, so the H3s read as
-the feature's story. A decision that meets none of the criteria isn't a
-card: mention it in a clause or cut it.
+Chronology doesn't decide order. When two cards rank equally, order them by
+the user journey. A decision that meets none of the criteria isn't a card:
+mention it in a clause or cut it.
 
-**Coverage check, after ranking.** List the shipped feature's
-load-bearing surfaces — the parts a reviewer would expect to see
-explained. Every one of them must appear somewhere: the intro, a card,
-or an annotated image. Card selection weighs coverage, not only how
-well a decision argues:
+**Coverage check, after ranking.** List the parts of the shipped feature a
+reviewer would expect to see explained. Each appears in the intro, a card or
+an annotated image.
 
-- A funnel-critical surface with a real "why" behind it competes for
-  the last card slot even when its alternatives, trade-off or evidence
-  slots are empty — importance to the product can outweigh a fuller but
-  narrower decision.
-- A surface with no decision behind it at all never becomes a card
-  (that is the feature tour); it gets an annotated image — 3–5 numbered
-  callouts, each naming an element and why it is that way — or a line
-  in the intro.
-- A surface that reuses an existing pattern, page or component is a
-  decision, but a one-sentence one. Say what was reused and why, name
-  what the designer changed within it, and leave it at that — reuse
-  never inflates into a card. Silence here reads as claiming someone
-  else's work; `quality_criteria.md` treats that as disqualifying.
-- Before treating a surface as having no decision, ask the designer
-  whether one was made.
+- A part that is critical to the product and has a real "why" may take the
+  last card slot even if its alternatives or evidence are missing.
+- A part with no decision behind it never becomes a card. Ask the designer
+  before you assume there was no decision.
+- For a reused pattern, page or component, say in one sentence what was
+  reused, why, and what the designer changed. Silence here reads as claiming
+  someone else's work.
 
 ## Outcome
 
-- Metrics via the `ImpactRow` shortcode. When Problem stated a target,
-  fill `goal` and `valueOld` so the reader can see whether it was met.
-- Where a credible external benchmark with a named source exists, state
-  the metric against it — the comparison argues better than the number.
-- When Problem declared success criteria, Outcome grades each one with
-  a status: measured, anecdotal, not yet measurable, or projected.
-  Declining to invent a number, and saying so, is itself a senior
-  signal. This is the default structure for flat or negative results.
-- Five sentences at most directly after the metrics: measurement period,
-  what happened, and — for flat or negative results — why the hypothesis
-  didn't hold and what the team decided. The four required elements are
-  in `quality_criteria.md`; the fourth lives in Reflection.
-- An effect that can't be measured is stated as unmeasured, in words —
-  never given a figure without baseline, period and source.
-- Never present volume-of-work counts (tests run, iterations shipped,
-  components built) as impact.
-- Every metric has a status in `facts.md`. Unverified figures don't
-  ship.
+- Metrics via the `ImpactRow` shortcode. When Problem stated a target, fill
+  `goal` and `valueOld`.
+- After the metrics: the measurement period, what happened, and what the
+  team decided. For flat or negative results, also why the hypothesis didn't
+  hold; the required elements are in `quality_criteria.md`.
+- When Problem declared success criteria, grade each one: measured,
+  anecdotal, not yet measurable, or projected.
+- If there is an external benchmark with a named source, state the metric
+  against it.
+- Say in words that an effect wasn't measured. Never give a figure without
+  its baseline, period and source, and never ship an unverified one.
+- Counts of work done (tests run, components built) aren't impact.
 
 ## Reflection
 
-- 2–4 bullets, two sentences at most each: what I would do differently,
-  at which stage, and why.
-
-## Visuals
-
-Rules for images, carousels and callouts are in `visuals.md`. Every
-decision card has one visual; the rest of the page earns its images.
-
-## Anti-patterns (page level)
-
-Named failures from the external sample; the full list with sources is
-in `examples.md`:
-
-- Feature tour: screenshot + benefit caption per feature, no decisions.
-- Framework tutorial: explaining Double Diamond, agile cadence, or a
-  canvas instead of showing decisions.
-- Volume-of-work numbers presented as impact.
-- Bold in every sentence — bold at most one claim per paragraph. The
-  same failure with highlights: an accent in every section, or grey
-  highlights scattered with no parallel structure.
-- "I" in the title, "we" everywhere in the body: attribution per
-  `quality_criteria.md`, checked by the fact-checker.
+What I would do differently, at which stage, and why.
